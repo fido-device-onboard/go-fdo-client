@@ -12,8 +12,11 @@ import (
 	"github.com/fido-device-onboard/go-fdo"
 	"github.com/fido-device-onboard/go-fdo-client/internal/version"
 	"github.com/fido-device-onboard/go-fdo/http"
+	"github.com/fido-device-onboard/go-fdo/protocol"
 )
 
+// TlsTransport returns an FDO 2.0 transport: the client only speaks FDO 2.0,
+// so every message is sent to /fdo/200/msg/{type}.
 func TlsTransport(baseURL string, conf *tls.Config, insecureTLS bool) fdo.Transport {
 	preferredCipherSuites := []uint16{
 		tls.TLS_AES_256_GCM_SHA384,                  // TLS v1.3
@@ -29,7 +32,8 @@ func TlsTransport(baseURL string, conf *tls.Config, insecureTLS bool) fdo.Transp
 	}
 
 	return &http.Transport{
-		BaseURL: baseURL,
+		BaseURL:    baseURL,
+		FdoVersion: protocol.Version200,
 		Client: &net_http.Client{Transport: &userAgentTransport{&net_http.Transport{
 			Proxy: net_http.ProxyFromEnvironment,
 			DialContext: (&net.Dialer{

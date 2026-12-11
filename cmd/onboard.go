@@ -43,13 +43,12 @@ func (e slogErrorWriter) Write(p []byte) (int, error) {
 
 var onboardConfig OnboardClientConfig
 
+// validCipherSuites and validKexSuites are the suites FDO 2.0 TO2 allows.
 var validCipherSuites = []string{
-	"A128GCM", "A192GCM", "A256GCM",
-	"COSEAES128CBC", "COSEAES128CTR",
-	"COSEAES256CBC", "COSEAES256CTR",
+	"A128GCM", "A256GCM",
 }
 var validKexSuites = []string{
-	"DHKEXid14", "DHKEXid15", "ASYMKEX2048", "ASYMKEX3072", "ECDH256", "ECDH384",
+	"DHKEXid14", "DHKEXid15", "ECDH256", "ECDH384",
 }
 
 var onboardCmd = &cobra.Command{
@@ -233,7 +232,7 @@ func getOwnerURLs(ctx context.Context, directive *protocol.RvDirective, conf fdo
 	slog.Info("Attempting TO1 protocol")
 	for _, url := range directive.URLs {
 		var err error
-		to1d, err = fdo.TO1(ctx, tls.TlsTransport(url.String(), nil, onboardConfig.Onboard.InsecureTLS), conf.Cred, conf.Key, nil)
+		to1d, err = fdo.TO1(ctx, tls.TlsTransport(url.String(), nil, onboardConfig.Onboard.InsecureTLS), conf.Cred, conf.Key, &fdo.TO1Options{Version: protocol.Version200})
 		if err != nil {
 			slog.Error("TO1 failed", "base URL", url.String(), "error", err)
 			continue
@@ -450,7 +449,7 @@ func transferOwnership2(ctx context.Context, transport fdo.Transport, to1d *cose
 		}()
 	}
 
-	return fdo.TO2(ctx, transport, to1d, conf)
+	return fdo.TO2v200(ctx, transport, to1d, &conf)
 }
 
 // Function to validate if a string is a valid IP address

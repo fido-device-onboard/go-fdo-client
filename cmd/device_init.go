@@ -226,6 +226,7 @@ func doDI() (err error) { //nolint:gocyclo
 		HmacSha256: hmacSha256,
 		HmacSha384: hmacSha384,
 		Key:        key,
+		Version:    protocol.Version200,
 	})
 	if err != nil {
 		return err
