@@ -162,22 +162,18 @@ If specified, the `default-working-dir` option must be set to an absolute path t
 
 ##### Supported key exchange suites
 
+These are the suites FDO 2.0 allows in TO2. If the Owner does not offer the
+configured suite, the client uses the first one the Owner offers.
+
 - `ECDH256` — Elliptic Curve Diffie-Hellman with P-256
 - `ECDH384` — Elliptic Curve Diffie-Hellman with P-384
-- `ASYMKEX2048` — Asymmetric key exchange with 2048-bit RSA
-- `ASYMKEX3072` — Asymmetric key exchange with 3072-bit RSA
 - `DHKEXid14` — Diffie-Hellman group 14
 - `DHKEXid15` — Diffie-Hellman group 15
 
 ##### Supported encryption cipher suites
 
 - `A128GCM` — AES-128 in GCM mode (default)
-- `A192GCM` — AES-192 in GCM mode
 - `A256GCM` — AES-256 in GCM mode
-- `COSEAES128CBC` — AES-128 in CBC mode (COSE)
-- `COSEAES128CTR` — AES-128 in CTR mode (COSE)
-- `COSEAES256CBC` — AES-256 in CBC mode (COSE)
-- `COSEAES256CTR` — AES-256 in CTR mode (COSE)
 
 ### Configuration file examples
 

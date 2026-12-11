@@ -2,6 +2,10 @@
 
 `go-fdo-client` is a client implementation of FIDO Device Onboard specification in Go using [FDO GO protocols.](https://github.com/fido-device-onboard/go-fdo)
 
+The client speaks FDO 2.0 only: Device Initialization, TO1 and TO2 all use the
+FDO 2.0 messages (`/fdo/200/msg/{type}`), so it needs an FDO 2.0 capable
+Manufacturing, Rendezvous and Owner server.
+
 [fdo]: https://fidoalliance.org/specs/FDO/FIDO-Device-Onboard-PS-v1.1-20220419/FIDO-Device-Onboard-PS-v1.1-20220419.html
 [cbor]: https://www.rfc-editor.org/rfc/rfc8949.html
 [cose]: https://datatracker.ietf.org/doc/html/rfc8152
@@ -96,22 +100,13 @@ Key types:
   - SECP256R1
   - SECP384R1
 
-Encryption suites:
+Encryption suites (FDO 2.0):
   - A128GCM
-  - A192GCM
   - A256GCM
-  - AES-CCM-64-128-128 (not implemented)
-  - AES-CCM-64-128-256 (not implemented)
-  - COSEAES128CBC
-  - COSEAES128CTR
-  - COSEAES256CBC
-  - COSEAES256CTR
 
-Key exchange suites:
+Key exchange suites (FDO 2.0):
   - DHKEXid14
   - DHKEXid15
-  - ASYMKEX2048
-  - ASYMKEX3072
   - ECDH256
   - ECDH384
 ```
