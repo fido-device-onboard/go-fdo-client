@@ -31,3 +31,5 @@ require (
 	golang.org/x/term v0.32.0 // indirect
 	golang.org/x/text v0.28.0 // indirect
 )
+
+replace github.com/fido-device-onboard/go-fdo => github.com/runcom/go-fdo v0.0.0-20261130165744-879b6e9b663a
