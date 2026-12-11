@@ -27,9 +27,13 @@ require (
 	github.com/spf13/cast v1.10.0 // indirect
 	github.com/subosito/gotenv v1.6.0 // indirect
 	go.yaml.in/yaml/v3 v3.0.4 // indirect
-	golang.org/x/sys v0.39.0 // indirect
+	golang.org/x/sys v0.47.0 // indirect
 	golang.org/x/term v0.32.0 // indirect
 	golang.org/x/text v0.28.0 // indirect
 )
 
 replace github.com/fido-device-onboard/go-fdo => github.com/runcom/go-fdo v0.0.0-20261130165744-879b6e9b663a
+
+replace github.com/fido-device-onboard/go-fdo/tpm => github.com/runcom/go-fdo/tpm v0.0.0-20261130165744-879b6e9b663a
+
+replace github.com/fido-device-onboard/go-fdo/fsim => github.com/runcom/go-fdo/fsim v0.0.0-20261130165744-879b6e9b663a
